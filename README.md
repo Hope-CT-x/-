@@ -27,7 +27,7 @@ python -m http.server 8000 --bind 0.0.0.0
 本站会通过 GitHub Pages 发布。推送到 `hope-ct-x-personality-exploration-game` 分支后，在仓库的 **Actions** 页面可以查看部署状态。公开链接通常为：
 
 ```text
-https://hope-ct-x.github.io/
+https://hope-ct-x.github.io/-/
 ```
 
 ## 游戏内容
