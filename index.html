@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <meta name="description" content="登上不断变化的小岛，在24个日常情境中发现自己的行动偏好。">
+    <title>人格探险局 · 一座会回应你的岛</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="人格探险局首页">
+        <span class="wordmark-icon" aria-hidden="true">✳</span>
+        <span>人格探险局</span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> 一座会回应你的岛</div>
+      <a class="top-link" href="#about">关于这场探险 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="app">
+      <section id="welcome" class="welcome view">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> PERSONALITY EXPEDITION · NO. 01</p>
+          <h1>你的下一步，<br><span>会通往哪里？</span></h1>
+          <p class="welcome-lede">一座不断变化的小岛，四段意想不到的旅程。没有标准答案，只有你习惯如何回应眼前的世界。</p>
+          <div class="welcome-meta">
+            <span><span class="meta-icon">◷</span> 约 5 分钟</span>
+            <span><span class="meta-icon">◇</span> 24 个情境</span>
+            <span><span class="meta-icon">◎</span> 无需注册</span>
+          </div>
+          <button id="begin-button" class="button button-primary button-start">
+            <span>登岛开始</span><span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="quiet-note">跟着第一反应走，不用想「哪一个比较好」。</p>
+        </div>
+        <div class="island-scene" aria-label="漂浮在海面上的探险小岛插画">
+          <div class="scene-sun"></div>
+          <div class="scene-orbit orbit-one"></div>
+          <div class="scene-orbit orbit-two"></div>
+          <div class="scene-star star-one">✳</div>
+          <div class="scene-star star-two">✦</div>
+          <div class="scene-island">
+            <div class="island-top"></div>
+            <div class="island-water"></div>
+            <div class="island-path"></div>
+            <div class="island-tower"><span></span></div>
+            <div class="island-tree tree-one"><i></i></div>
+            <div class="island-tree tree-two"><i></i></div>
+            <div class="island-tree tree-three"><i></i></div>
+            <div class="island-rock rock-one"></div>
+            <div class="island-rock rock-two"></div>
+          </div>
+          <div class="scene-caption"><span class="caption-dot"></span> 未知海域 · 07° 24′ N</div>
+          <div class="float-label label-north"><span>01</span> 能量站</div>
+          <div class="float-label label-south"><span>04</span> 远征计划</div>
+        </div>
+        <div class="welcome-footer"><span>FIELD NOTES / 2026</span><span>你不必成为任何一种人。</span></div>
+      </section>
+
+      <section id="game" class="game view" hidden>
+        <div class="game-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> 岛屿档案 · 正在记录</p>
+            <h1 id="stage-title">能量站</h1>
+          </div>
+          <div class="progress-readout"><span id="question-number">01</span><span class="progress-slash">/</span><span>24</span></div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="探险进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="stage-strip" aria-label="四段探险">
+          <span class="stage-pill is-current" data-stage-pill="0"><i>01</i> 能量站</span>
+          <span class="stage-separator" aria-hidden="true"></span>
+          <span class="stage-pill" data-stage-pill="1"><i>02</i> 线索室</span>
+          <span class="stage-separator" aria-hidden="true"></span>
+          <span class="stage-pill" data-stage-pill="2"><i>03</i> 裁决台</span>
+          <span class="stage-separator" aria-hidden="true"></span>
+          <span class="stage-pill" data-stage-pill="3"><i>04</i> 远征计划</span>
+        </div>
+        <article class="question-card" aria-live="polite">
+          <div class="question-topline"><span id="question-category">途中偶遇</span><span class="question-mark">FIELD NOTE <span id="question-index">01</span></span></div>
+          <h2 id="question-prompt"></h2>
+          <p class="question-hint">你会先做什么？选择更像你会采取的行动。</p>
+          <div id="answer-list" class="answer-list"></div>
+          <div class="question-bottom"><span>没有对错，按直觉选择</span><span>岛屿正留意你的行动 <span aria-hidden="true">✳</span></span></div>
+        </article>
+        <p class="privacy-note"><span aria-hidden="true">⌁</span> 你的选择只保存在这次浏览中，不会上传。</p>
+      </section>
+
+      <section id="results" class="results view" hidden>
+        <div class="results-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 探险记录 · FIELD REPORT</p>
+          <h1>这座岛记住了<br><span>你的选择。</span></h1>
+          <p class="results-lede">这不是给你贴标签，而是一张基于本次选择绘制的临时航海图。</p>
+        </div>
+        <div class="result-summary">
+          <div class="type-card">
+            <div class="type-card-top"><span class="type-card-label">本次探索的倾向</span><span class="type-spark" aria-hidden="true">✳</span></div>
+            <p id="type-code" class="type-code">----</p>
+            <p id="type-caption" class="type-caption"></p>
+            <div id="dimension-legend" class="dimension-legend" aria-label="性格代码含义"></div>
+            <div id="type-candidates" class="type-candidates"></div>
+          </div>
+          <div class="ending-card">
+            <div class="ending-illustration" aria-hidden="true"><span class="ending-moon"></span><span class="ending-island"></span><span class="ending-star">✦</span></div>
+            <p class="ending-kicker">岛屿给你的称号</p>
+            <h2 id="ending-title"></h2>
+            <p id="ending-copy"></p>
+          </div>
+        </div>
+        <section class="badges-section" aria-labelledby="badges-heading">
+          <div class="section-heading"><div><p class="eyebrow">COLLECTED ON THE WAY</p><h2 id="badges-heading">探险徽章</h2></div><span class="badge-count">04 / 04</span></div>
+          <div id="badge-list" class="badge-list"></div>
+        </section>
+        <section class="insights-section" aria-labelledby="insights-heading">
+          <div class="section-heading"><div><p class="eyebrow">CHOICES, NOT LABELS</p><h2 id="insights-heading">你的选择留下了这些线索</h2></div></div>
+          <div id="insight-list" class="insight-list"></div>
+        </section>
+        <aside id="about" class="disclaimer">
+          <span class="disclaimer-icon" aria-hidden="true">i</span>
+          <div><h2>一份轻松的自我探索，不是专业评估。</h2><p>人格探险局仅供娱乐与自我观察。本结果来自你在这 24 个虚构情境中的选择，不代表完整人格、能力或任何心理诊断；人在不同情境与时期也可能有不同回应。</p></div>
+        </aside>
+        <div class="result-actions"><button id="replay-button" class="button button-primary"><span>再探一次</span><span class="button-arrow" aria-hidden="true">↻</span></button><button id="back-to-top" class="button button-quiet">回到岛的起点 ↑</button></div>
+        <p class="results-footnote">PERSONALITY EXPEDITION · 你的航线只属于这一次。</p>
+      </section>
+    </main>
+    <footer class="site-footer"><span>© 人格探险局</span><span>轻装上岛，诚实作答。</span></footer>
+    <noscript><p class="noscript-note">请开启 JavaScript，才能开始这场探险。</p></noscript>
+  </body>
+</html>
